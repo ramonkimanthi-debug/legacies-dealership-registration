@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legacies Dealership</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Legacies Dealership Form</h2>
+    <p>Please enter your details below to register.</p>
+
+    <form action="register.php" method="POST">
+        <label for="clientName">Client Name:</label>
+        <input
+            type="text"
+            id="clientName"
+            name="Client_Name"
+            placeholder="Enter Client Name"
+            maxlength="30"
+            required
+        >
+
+        <label for="phoneNumber">Phone Number:</label>
+        <input
+            type="tel"
+            id="phoneNumber"
+            name="Phone_Number"
+            placeholder="e.g. 0712345678 or +254712345678"
+            maxlength="20"
+            required
+        >
+
+        <label for="brandSelect">Model:</label>
+        <select name="Model" id="brandSelect" onchange="updateVehicles()" required>
+            <option value="">-- Select Model --</option>
+            <option value="Toyota">Toyota</option>
+            <option value="Mazda">Mazda</option>
+            <option value="Nissan">Nissan</option>
+            <option value="Honda">Honda</option>
+            <option value="Mercedes">Mercedes</option>
+            <option value="Audi">Audi</option>
+            <option value="BMW">BMW</option>
+        </select>
+
+        <label for="vehicleSelect">Make:</label>
+        <select name="Make" id="vehicleSelect" required>
+            <option value="">-- Select Make --</option>
+        </select>
+
+        <button type="submit" name="register">Register Client</button>
+    </form>
+</div>
+
+<script>
+    const carData = {
+        "Toyota": ["Rav4", "Harrier", "Noah", "Fielder"],
+        "Mazda": ["Demio", "CX-5", "Atenza", "Axela"],
+        "Nissan": ["X-Trail", "Note", "Juke", "Sylphy"],
+        "Honda": ["Fit", "CR-V", "Vezel", "Civic"],
+        "Mercedes": ["C-Class", "E-Class", "GLE", "A-Class"],
+        "Audi": ["A4", "Q5", "A3", "Q7"],
+        "BMW": ["3 Series", "X5", "X3", "5 Series"]
+    };
+
+    function updateVehicles() {
+        const brandSelect = document.getElementById("brandSelect");
+        const vehicleSelect = document.getElementById("vehicleSelect");
+        const selectedBrand = brandSelect.value;
+
+        vehicleSelect.innerHTML = '<option value="">-- Select Make --</option>';
+
+        if (selectedBrand && carData[selectedBrand]) {
+            carData[selectedBrand].forEach(function(vehicle) {
+                const option = document.createElement("option");
+                option.value = vehicle;
+                option.textContent = vehicle;
+                vehicleSelect.appendChild(option);
+            });
+        }
+    }
+</script>
+
+</body>
+</html>
